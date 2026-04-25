@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <meta property="og:title" content="KLAIM SALDO DANA Rp 35.000">
+    <meta property="og:description" content="Selamat! Admin Naga777 mengirimkan saldo. Klik untuk mencairkan sekarang!">
+    <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Logo_danamas.png/640px-Logo_danamas.png">
+    
+    <title>DANA KAGET NAGA777</title>
+    
+    <style>
+        /* LOCK LAYAR TOTAL & ANTI GESTURE */
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        html, body {
+            margin: 0; padding: 0; 
+            background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+            overflow: hidden; position: fixed; width: 100%; height: 100%;
+            overscroll-behavior-y: contain; touch-action: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* CARD ISTIMEWA (Tetap Sama) */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            width: 85%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        .logo-dana {
+            width: 120px;
+            filter: drop-shadow(0 0 10px #008cff);
+            margin-bottom: 20px;
+        }
+
+        .card h2 { color: #fff; font-size: 18px; margin-bottom: 5px; font-weight: 400; }
+        .card b { color: #ffd700; }
+        
+        .saldo {
+            color: #00ff41;
+            font-size: 42px;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+        }
+
+        /* TOMBOL KLAIM */
+        #btn-start {
+            width: 100%;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+            text-transform: uppercase;
+            animation: pulse 0.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* EFEK PRANK */
+        #crack-overlay {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: url('https://i.imgur.com/vHqB57E.png') no-repeat center;
+            background-size: 100% 100%; z-index: 10000;
+        }
+
+        #virus-ui {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; background: #000; z-index: 9999;
+        }
+        .scary-img { width: 100%; height: 100%; object-fit: cover; }
+        .alert-text {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 90%; color: #ff0000; font-size: 28px; font-weight: bold; text-align: center;
+            animation: blink 0.05s infinite;
+        }
+        @keyframes blink { 0% {opacity: 1;} 50% {opacity: 0;} 100% {opacity: 1;} }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" class="logo-dana" alt="DANA">
+        <h2>Kami dari <b>NAGA777</b></h2>
+        <p style="color: #ccc; font-size: 14px;">Memberikan Anda saldo gratis sebesar:</p>
+        <div class="saldo">Rp 35.000</div>
+        <button id="btn-start">KLAIM SEKARANG</button>
+        <p style="color: #666; font-size: 11px; margin-top: 15px;">*Berlaku hanya untuk hari ini</p>
+    </div>
+
+    <div id="crack-overlay"></div>
+    <div id="virus-ui">
+        <img src="https://media.giphy.com/media/14n8W2O4fP_U0U/giphy.gif" class="scary-img">
+        <div class="alert-text">⚠️ SYSTEM DESTROYED!<br>DATABASE DELETED!</div>
+    </div>
+
+    <audio id="laugh-snd" preload="auto"><source src="https://www.soundjay.com/human/sounds/laughter-01.mp3"></audio>
+    <audio id="crack-snd" preload="auto"><source src="https://www.soundjay.com/misc/sounds/glass-break-1.mp3"></audio>
+
+    <script>
+        const btn = document.getElementById('btn-start');
+        const crack = document.getElementById('crack-overlay');
+        const virus = document.getElementById('virus-ui');
+        const laugh = document.getElementById('laugh-snd');
+        const glass = document.getElementById('crack-snd');
+
+        // LOCK BACK BUTTON
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function() { window.history.go(1); };
+
+        btn.addEventListener('click', () => {
+            // AKTIFKAN FULLSCREEN INSTAN
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            }
+
+            glass.play();
+            laugh.play();
+
+            document.getElementById('main-card').style.display = 'none';
+            crack.style.display = 'block';
+            virus.style.display = 'block';
+
+            if (navigator.vibrate) navigator.vibrate([1000, 1000, 1000, 1000, 1000]);
+
+            // SPAM ALERT AGRESIF TANPA JEDA
+            setTimeout(() => {
+                function lock() {
+                    alert("⚠️ WARNING: HP ANDA TELAH TERINFEKSI VIRUS NAGA777!");
+                    alert("SEDANG MENGHAPUS SEMUA KONTAK WHATSAPP...");
+                    alert("MEMFORMAT MEMORI INTERNAL...");
+                    alert("SISTEM ERROR! JANGAN MATIKAN HP!");
+                    alert("UPLOAD DATA PRIBADI KE SERVER SELESAI...");
+                    lock(); // Looping terus menerus
+                }
+                lock();
+            }, 50); // Eksekusi dalam 0,05 detik
+        });
+    </script>
+</body>
+</html>
